@@ -1,0 +1,20 @@
+{
+ "phase": 3,
+ "test_sentences": 186,
+ "observed_share_pct": 1.4,
+ "corrected_weighted_pct": 1.6,
+ "corrected_weighted_ci95": [
+  0.1,
+  4.4
+ ],
+ "corrected_unweighted_pct": 3.55,
+ "corrected_unweighted_ci95": [
+  1.4,
+  6.2
+ ],
+ "human_weighted_pct": 2.08,
+ "human_weighted_ci95": [
+  0.4,
+  5.1
+ ]
+}

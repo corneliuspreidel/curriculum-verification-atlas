@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151e3d" media="(prefers-color-scheme: dark)">
+<title>Curriculum Verification Atlas</title>
+<meta name="description" content="Interactive atlas of the learning outcomes of accredited civil engineering programmes in Germany, coded by process phase of verification competence.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="bar">
+  <div class="brand"><b>Curriculum Verification Atlas</b><span class="quiet">Civil engineering programmes in Germany &middot; reference date 1&nbsp;October&nbsp;2026</span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-view="explore" class="on">Explore</button>
+    <button role="tab" data-view="figures">My figures <span id="figCount" class="count">0</span></button>
+    <button role="tab" data-view="about">About &amp; data</button>
+  </nav>
+  <div class="seg mini" id="theme" role="group" aria-label="Colour scheme"><button data-t="light">Light</button><button data-t="auto">Auto</button><button data-t="dark">Dark</button></div>
+</header>
+
+<section id="explore" class="view on">
+  <aside id="controls" aria-label="Indicator and filters">
+    <div class="step"><span class="no">1</span><div><h2>What to look for</h2><p class="help">A process phase of verification, or a specific activity named in the wording.</p></div></div>
+    <div class="seg" id="family"><button data-v="phase" class="on">Process phase</button><button data-v="lex">Named activity</button></div>
+    <div class="f" id="phaseBox">
+      <div class="phases" id="phase">
+        <button data-v="1"><b>1</b>Clarify task</button><button data-v="2"><b>2</b>Produce result</button><button data-v="3" class="on"><b>3</b>Cross-check</button>
+        <button data-v="4"><b>4</b>Judge</button><button data-v="5"><b>5</b>Decide, document</button><button data-v="345"><b>3–5</b>Combined</button>
+      </div>
+    </div>
+    <div class="f" id="lexBox" hidden><div class="list" id="lex"></div><p class="help">Dictionary search for explicit wording; values are lower bounds.</p></div>
+
+    <div class="step"><span class="no">2</span><div><h2>Count as share of</h2></div></div>
+    <div class="seg" id="unit"><button data-v="prog" class="on">Programmes</button><button data-v="mod">Modules</button><button data-v="out">Sentences</button></div>
+    <p class="help" id="unitHelp"></p>
+    <div class="f" id="countBox"><span>A learning outcome counts if the phase is</span>
+      <div class="seg small" id="count"><button data-v="main" class="on">main activity</button><button data-v="any">any activity</button><button data-v="l2">main, level ≥ 2</button></div>
+    </div>
+
+    <div class="step"><span class="no">3</span><div><h2>For which group</h2></div></div>
+    <div class="f"><span>Degree</span><div class="seg" id="degree"><button data-v="" class="on">All</button><button data-v="Bachelor">Bachelor</button><button data-v="Master">Master</button></div></div>
+    <div class="f"><span>Institution type</span><div class="seg" id="itype"><button data-v="" class="on">All</button><button data-v="university">University</button><button data-v="university of applied sciences" title="University of applied sciences">Appl. sciences</button></div></div>
+    <div class="f"><span>Module status</span><div class="seg" id="comp"><button data-v="" class="on">All</button><button data-v="0">Compulsory</button><button data-v="1">Elective</button><button data-v="2" title="Status not stated">Unclear</button></div></div>
+    <div class="f"><span>Module type</span><div class="seg" id="digital"><button data-v="" class="on">All</button><button data-v="1" title="BIM, programming, simulation">Digital</button><button data-v="0">Other</button></div></div>
+    <label class="f">Federal state <select id="state"><option value="">All</option></select></label>
+    <label class="f">Subject area <select id="subject"><option value="">All</option></select></label>
+    <label class="f">Handbooks <select id="quality"><option value="">All analysed</option><option value="green">Fully verified only</option><option value="recent">Version 2022 or later</option></select></label>
+  </aside>
+
+  <div id="main">
+    <div class="starts" aria-label="Starting points">
+      <span class="quiet">Starting points</span>
+      <div id="presets"></div>
+    </div>
+
+    <div class="figure" id="figure">
+      <div class="value" id="value">–</div>
+      <div class="def">
+        <p id="definition"></p>
+        <p class="quiet" id="basis"></p>
+        <div class="chips" id="chips"></div>
+        <div class="actions">
+          <button class="btn" id="add">Add to my figures</button>
+          <button class="btn ghost" id="copy">Copy</button>
+          <button class="btn ghost" id="link">Copy link</button>
+          <span class="quiet" id="msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <div class="ph"><h3>Compare by</h3>
+          <div class="seg small" id="by">
+            <button data-v="phase">Phase</button><button data-v="degree">Degree</button><button data-v="itype">Institution</button><button data-v="comp">Status</button><button data-v="digital">Type</button><button data-v="subject">Subject</button><button data-v="state">State</button>
+          </div>
+          <button class="btn ghost small" id="csv" title="Download this breakdown as CSV">CSV</button>
+        </div>
+        <div id="bars" class="chart"></div>
+        <p class="quiet hint">Dashed line: current selection without this breakdown. Click a bar to filter by it. Grey: fewer than 5 handbooks.</p>
+      </div>
+      <div class="panel">
+        <div class="ph"><h3>By federal state</h3><span class="quiet">click to filter</span></div>
+        <div id="map" class="chart"></div>
+        <div class="legend" id="mapLegend"></div>
+      </div>
+    </div>
+
+    <div class="panel wide">
+      <div class="ph"><h3>Spread across programmes</h3><span class="quiet" id="distNote"></span></div>
+      <div id="dist" class="chart"></div>
+      <p class="quiet hint" id="distHelp"></p>
+    </div>
+  </div>
+</section>
+
+<section id="figures" class="view">
+  <div class="page">
+    <div class="ph"><h2>My figures</h2>
+      <div class="actions"><button class="btn ghost" id="expCsv">Download CSV</button><button class="btn ghost" id="expMd">Copy as table</button><button class="btn ghost" id="clear">Remove all</button></div>
+    </div>
+    <p class="quiet">Figures you add in <em>Explore</em> are collected here with their definition and filters. They are stored in this browser only.</p>
+    <div id="figList"></div>
+  </div>
+</section>
+
+<section id="about" class="view">
+  <div class="page prose">
+    <h2>About the atlas</h2>
+    <p>The atlas makes the coded learning outcomes of accredited civil engineering programmes in Germany explorable. Each learning-outcome sentence of a module handbook was coded by the activity it requires, following five process phases of verification competence: <b>1</b> clarify the task, <b>2</b> produce a result, <b>3</b> cross-check it, <b>4</b> judge its validity and fitness for purpose, <b>5</b> decide and document. Sentences that only require knowledge or generic skills have no phase.</p>
+    <div class="facts" id="facts"></div>
+
+    <h3>Indicators</h3>
+    <dl>
+      <dt>Programmes</dt><dd>Share of programmes with at least one learning outcome that meets the definition, among programmes with at least one module in the current selection. Programmes that share one module handbook are counted once.</dd>
+      <dt>Modules</dt><dd>Share of modules in the selection with at least one such learning outcome.</dd>
+      <dt>Outcomes</dt><dd>Share of learning-outcome sentences in the selection whose main activity is the selected phase.</dd>
+      <dt>Main and further activities</dt><dd>A sentence can require several activities; its main activity is the highest phase it requires.</dd>
+      <dt>Level</dt><dd>1 with guidance or by a standard, 2 independently and with justification, 3 under uncertainty or in a new case, each derived from signal words in the sentence.</dd>
+      <dt>Building blocks</dt><dd>Deterministic dictionary search for explicit wording, e.g. plausibility checks or independent checks. Dictionary hits are lower bounds.</dd>
+    </dl>
+
+    <h3>Coverage</h3>
+    <p>Programmes in scope and analysed per federal state, and institutions (open circles: no verified handbook found).</p>
+    <div class="cols"><div id="frameMap" class="chart"></div><div id="frameTable"></div></div>
+
+    <h3>Coding and validation</h3>
+    <p>Coding used an open-weight language model on local hardware with a written codebook and a frozen prompt. A human gold standard of 300 stratified sentences, coded blind to model output, was split into a development and a held-out test set. Agreement on the test set:</p>
+    <div id="valTable"></div>
+
+    <h3>Reading the data</h3>
+    <ul>
+      <li>Module handbooks describe the intended curriculum, not teaching practice or what students achieve.</li>
+      <li>About half of the programmes in scope could be analysed; coverage differs by federal state (see above).</li>
+      <li>Compulsory status is unclear for about a third of modules; figures for compulsory modules are lower bounds.</li>
+      <li>Levels depend on signal words and are the least reliable code.</li>
+      <li>Small groups (fewer than 5 programmes) are shown in grey and should not be interpreted.</li>
+    </ul>
+
+    <h3>Data, code and citation</h3>
+    <p>All data behind this atlas, the codebook, the frozen prompt and the analysis scripts are openly available in the project repository under CC&nbsp;BY&nbsp;4.0 (data) and MIT (code). Full texts of the module handbooks are not redistributed; every record links to its public source.</p>
+    <p id="cite" class="cite"></p>
+    <p class="quiet">Federal state boundaries &copy; GeoBasis-DE / BKG (dl-de/by-2-0). Charts: D3 (ISC licence).</p>
+  </div>
+</section>
+
+<div id="tip" role="tooltip"></div>
+<script src="assets/vendor/d3.min.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

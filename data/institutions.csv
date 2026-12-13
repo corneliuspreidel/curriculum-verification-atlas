@@ -1,0 +1,114 @@
+institution,location,lat,lon,federal_state,programmes_in_scope,programmes_analysed
+Bauhaus-Universität Weimar,Weimar,50.98333,11.31667,Thüringen,13,6
+Bergische Universität Wuppertal,Wuppertal,51.26667,7.18333,Nordrhein-Westfalen,15,11
+Berliner Hochschule für Technik,Berlin,52.52,13.405,Berlin,7,7
+Brandenburgische Technische Universität Cottbus-Senftenberg,Cottbus,51.7563,14.3329,Brandenburg,8,7
+Duale Hochschule Baden-Württemberg,Mosbach,49.35222,9.14667,Baden-Württemberg,3,0
+Duale Hochschule Sachsen,Glauchau,50.82333,12.54444,Sachsen,1,0
+Europa-Universität Viadrina Frankfurt (Oder),Frankfurt (Oder),52.341944,14.551667,Brandenburg,1,0
+FH Aachen,Aachen,50.77556,6.08361,Nordrhein-Westfalen,13,0
+FH Münster University of Applied Sciences,Münster,51.9625,7.62556,Berlin,20,6
+Fachhochschule Dortmund,Dortmund,51.517,7.467,Nordrhein-Westfalen,1,1
+Fachhochschule Erfurt,Erfurt,50.98333,11.03333,Thüringen,4,1
+Fachhochschule Potsdam,Potsdam,52.4,13.067,Brandenburg,8,7
+Fachhochschule des Mittelstands (FHM),Bamberg,49.9,10.9,Nordrhein-Westfalen,1,1
+Frankfurt University of Applied Sciences,Frankfurt am Main,50.117,8.683,Hessen,8,0
+Gottfried Wilhelm Leibniz Universität Hannover,Hannover,52.3759,9.732,Niedersachsen,11,5
+HafenCity Universität Hamburg,Hamburg,53.56528,10.00139,Hamburg,4,4
+Helmut-Schmidt-Universität/Universität der Bundeswehr Hamburg,Hamburg,53.56528,10.00139,Hamburg,3,2
+Hochschule Anhalt - Anhalt University of Applied Sciences,Köthen,51.7517,11.9703,Sachsen-Anhalt,1,1
+"Hochschule Biberach - Architektur und Bauwesen, Betriebswirtschaft und Biotechnologie",Biberach an der Riß,48.0985,9.7889,Baden-Württemberg,8,5
+Hochschule Bielefeld - University of Applied Sciences and Arts (HSBI),Minden,52.28833,8.91667,Nordrhein-Westfalen,6,0
+Hochschule Bochum,Bochum,51.48194,7.21583,Nordrhein-Westfalen,8,6
+"Hochschule Braunschweig/Wolfenbüttel, Ostfalia Hochschule für angewandte Wissenschaften",Wolfenbüttel,52.16222,10.53694,Niedersachsen,5,1
+Hochschule Bremen,Bremen,53.083,8.8,Freie Hansestadt Bremen,3,3
+Hochschule Darmstadt,Darmstadt,49.87222,8.65278,Hessen,3,3
+Hochschule Düsseldorf,Düsseldorf,51.233,6.783,Nordrhein-Westfalen,2,0
+Hochschule Emden/Leer,Emden,53.36694,7.20611,Niedersachsen,2,0
+Hochschule Fresenius,Berlin,52.52,13.405,Hamburg,1,0
+Hochschule Kaiserslautern (University of Applied Sciences),Kaiserslautern,49.44472,7.76889,Rheinland-Pfalz,2,0
+Hochschule Karlsruhe - Technik und Wirtschaft,Karlsruhe,49.0092097,8.4039514,Baden-Württemberg,9,6
+Hochschule Koblenz,Koblenz,50.35972,7.59778,Rheinland-Pfalz,3,0
+"Hochschule Konstanz Technik, Wirtschaft und Gestaltung",Konstanz,47.6779,9.1732,Baden-Württemberg,5,5
+Hochschule Landshut - Hochschule für angewandte Wissenschaften,Landshut,48.53972,12.15083,Brandenburg,1,1
+Hochschule Magdeburg-Stendal,Magdeburg,52.13333,11.61667,Sachsen-Anhalt,8,6
+Hochschule Mainz,Mainz,49.983,8.267,Rheinland-Pfalz,6,4
+Hochschule Merseburg,Merseburg,51.35444,11.99278,Schleswig-Holstein,1,0
+Hochschule Nordhausen,Nordhausen,51.5049,10.7913,Nordrhein-Westfalen,2,1
+Hochschule Osnabrück,Osnabrück,52.283,8.05,Niedersachsen,3,3
+"Hochschule RheinMain, RheinMain University of Applied Sciences Wiesbaden, Rüsselsheim",Wiesbaden,50.0825,8.24,Rheinland-Pfalz,6,5
+Hochschule Ruhr West- University of Applied Sciences,Mülheim an der Ruhr,51.4275,6.8825,Nordrhein-Westfalen,3,2
+Hochschule Trier - Trier University of Applied Sciences,Trier,49.75667,6.64139,Nordrhein-Westfalen,5,5
+"Hochschule Wismar - University of Applied Sciences: Technology, Business and Design",Wismar,53.9,11.467,Mecklenburg-Vorpommern,5,5
+Hochschule für Angewandte Wissenschaften Hof,Hof,50.31667,11.91667,Bayern,2,0
+Hochschule für Angewandte Wissenschaften Kiel,Kiel,54.32333,10.13944,Schleswig-Holstein,2,0
+Hochschule für Forstwirtschaft Rottenburg,Rottenburg am Neckar,48.4772,8.9344,Baden-Württemberg,1,1
+Hochschule für Jüdische Studien Heidelberg,Heidelberg,49.417,8.717,Baden-Württemberg,1,0
+Hochschule für Technik Stuttgart,Stuttgart,48.782,9.184,Baden-Württemberg,3,2
+Hochschule für Technik und Wirtschaft Berlin,Berlin,52.52,13.405,Berlin,3,2
+Hochschule für Technik und Wirtschaft Dresden,Dresden,51.05,13.74,Sachsen,4,0
+Hochschule für Technik und Wirtschaft des Saarlandes,Saarbrücken,49.233,7.0,Sachsen,1,1
+"Hochschule für Technik, Wirtschaft und Kultur Leipzig",Leipzig,51.333,12.383,Sachsen,5,0
+Hochschule für Wirtschaft und Recht Berlin,Berlin,52.52,13.405,Berlin,1,0
+Hochschule für Wirtschaft und Umwelt Nürtingen-Geislingen,Nürtingen,48.633,9.333,Baden-Württemberg,1,0
+Hochschule für angewandte Wissenschaften Ansbach,Ansbach,49.3,10.58333,Bayern,1,1
+Hochschule für angewandte Wissenschaften Coburg,Coburg,50.267,10.967,Bayern,2,2
+Hochschule für angewandte Wissenschaften München,München,48.1351,11.582,Bayern,3,3
+Hochschule für angewandte Wissenschaften Weihenstephan-Triesdorf,Freising,48.4029,11.7488,Bayern,3,3
+Hochschule für nachhaltige Entwicklung Eberswalde,Eberswalde,52.833,13.833,Brandenburg,1,1
+Humboldt-Universität zu Berlin,Berlin,52.52,13.405,Berlin,1,0
+IU Internationale Hochschule,Bad Reichenhall,47.72472,12.87694,,4,0
+Jade Hochschule - Wilhelmshaven/Oldenburg/Elsfleth,Oldenburg,53.14389,8.21389,Niedersachsen,6,5
+Karlsruher Institut für Technologie,Karlsruhe,49.0092097,8.4039514,Baden-Württemberg,9,5
+Leuphana Universität Lüneburg,Lüneburg,53.2525,10.41444,Niedersachsen,1,0
+Ostbayerische Technische Hochschule Amberg-Weiden,Amberg,49.44444,11.84833,Bayern,2,0
+Ostbayerische Technische Hochschule Regensburg,Regensburg,49.017,12.083,Bayern,3,1
+Otto-Friedrich-Universität Bamberg,Bamberg,49.9,10.9,Sachsen-Anhalt,3,0
+Otto-von-Guericke-Universität Magdeburg,Magdeburg,52.13333,11.61667,Sachsen-Anhalt,2,0
+Philipps-Universität Marburg,Marburg,50.81,8.77083,Hessen,1,0
+Pädagogische Hochschule Karlsruhe,Karlsruhe,49.0092097,8.4039514,Baden-Württemberg,1,0
+RWTH Aachen,Aachen,50.77556,6.08361,Nordrhein-Westfalen,9,0
+Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau,Kaiserslautern,49.44472,7.76889,Rheinland-Pfalz,4,0
+Ruhr-Universität Bochum,Bochum,51.48194,7.21583,Nordrhein-Westfalen,5,3
+SRH University of Applied Sciences Heidelberg,Heidelberg,49.417,8.717,Baden-Württemberg,3,0
+Technische Hochschule Augsburg,Augsburg,48.367,10.9,Bayern,4,3
+Technische Hochschule Bingen,Bingen am Rhein,49.9667,7.9,Rheinland-Pfalz,3,3
+Technische Hochschule Deggendorf,Deggendorf,48.833,12.967,Bayern,6,4
+Technische Hochschule Georg Agricola,Bochum,51.48194,7.21583,Nordrhein-Westfalen,3,3
+Technische Hochschule Ingolstadt,Ingolstadt,48.7665,11.4258,Bayern,3,2
+Technische Hochschule Köln,Köln,50.9375,6.9603,Nordrhein-Westfalen,5,2
+Technische Hochschule Lübeck,Lübeck,53.86972,10.68639,Schleswig-Holstein,7,4
+Technische Hochschule Mannheim,Mannheim,49.48778,8.46611,Baden-Württemberg,1,0
+Technische Hochschule Mittelhessen - THM,Gießen,50.5841,8.6784,Hessen,6,1
+Technische Hochschule Nürnberg Georg Simon Ohm,Nürnberg,49.4521,11.0767,Nordrhein-Westfalen,3,3
+Technische Hochschule Ostwestfalen-Lippe,Detmold,51.93778,8.88333,Nordrhein-Westfalen,5,4
+Technische Hochschule Rosenheim,Rosenheim,47.85,12.13333,Rheinland-Pfalz,8,4
+Technische Hochschule Würzburg-Schweinfurt,Würzburg,49.783,9.933,Bayern,4,2
+Technische Universität Berlin,Berlin,52.52,13.405,Berlin,6,0
+Technische Universität Carolo-Wilhelmina zu Braunschweig,Braunschweig,52.2689,10.5268,Berlin,8,7
+Technische Universität Chemnitz,Chemnitz,50.833,12.917,Sachsen,1,0
+Technische Universität Clausthal,Clausthal-Zellerfeld,51.805,10.33556,Niedersachsen,4,4
+Technische Universität Darmstadt,Darmstadt,49.87222,8.65278,Hessen,11,7
+Technische Universität Dortmund,Dortmund,51.517,7.467,Nordrhein-Westfalen,8,6
+Technische Universität Dresden,Dresden,51.05,13.74,Sachsen,11,3
+Technische Universität Hamburg,Hamburg,53.56528,10.00139,Hamburg,5,5
+Technische Universität Kaiserslautern (jetzt: RPTU),Kaiserslautern,49.44472,7.76889,Rheinland-Pfalz,1,0
+Technische Universität München,München,48.1491,11.5675,Bayern,9,3
+"Universidad Paraguayo-Alemana de Ciencias Aplicadas, Heidelberg-Asunción",Asunción (Paraguay),,,,1,0
+Universität Bayreuth,Bayreuth,49.94806,11.57833,Bayern,1,1
+Universität Duisburg-Essen,Essen,51.45083,7.01306,Nordrhein-Westfalen,7,4
+Universität Hamburg,Hamburg,53.56528,10.00139,Hamburg,1,0
+Universität Hohenheim,Stuttgart,48.7114,9.2135,Baden-Württemberg,1,0
+Universität Kassel,Kassel,51.3158,9.4979,Hessen,5,5
+Universität Koblenz,Koblenz,50.35972,7.59778,Rheinland-Pfalz,1,1
+Universität Koblenz-Landau (jetzt: Universität Koblenz/RPTU),Koblenz,50.35972,7.59778,Rheinland-Pfalz,2,0
+Universität Leipzig,Leipzig,51.333,12.383,Sachsen,1,0
+Universität Paderborn,Paderborn,51.71806,8.75417,Nordrhein-Westfalen,3,0
+Universität Rostock,Rostock,54.08333,12.13333,Mecklenburg-Vorpommern,6,0
+Universität Siegen,Siegen,50.883,8.017,Nordrhein-Westfalen,7,0
+Universität Stuttgart,Stuttgart,48.782,9.184,Baden-Württemberg,21,15
+Universität der Bundeswehr München,Neubiberg,48.0806,11.6386,Bayern,4,3
+"Westfälische Hochschule Gelsenkirchen, Bocholt, Recklinghausen",Gelsenkirchen,51.517,7.1,Nordrhein-Westfalen,4,4
+Westsächsische Hochschule Zwickau,Zwickau,50.717,12.5,Sachsen,1,0
+Wilhelm Büchner Hochschule,Darmstadt,49.87222,8.65278,Hessen,3,0
+hochschule 21,Buxtehude,53.4769,9.7011,Niedersachsen,3,0

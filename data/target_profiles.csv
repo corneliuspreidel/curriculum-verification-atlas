@@ -1,0 +1,11 @@
+degree_level,phase,phase_name,target_level
+Bachelor,1,Clarify task,2
+Bachelor,2,Produce result,2
+Bachelor,3,Cross-check,1
+Bachelor,4,Judge,1
+Bachelor,5,"Decide, document",1
+Master,1,Clarify task,3
+Master,2,Produce result,3
+Master,3,Cross-check,3
+Master,4,Judge,2
+Master,5,"Decide, document",2

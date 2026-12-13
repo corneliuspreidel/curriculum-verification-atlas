@@ -1,0 +1,131 @@
+"""Agreement between model coding and the human gold standard, and between models.
+
+Usage:  python analysis/validation.py
+Writes: results/validation.json and results/VALIDATION.md
+
+The gold standard (validation/gold_standard_codes.csv) holds 300 stratified
+sentences split into a development part (98, used for prompt development) and
+a held-out test part (202, coded once with the frozen prompt). Sentences the
+human coder marked as unclear are excluded. "weighted" uses the stratum weights
+(N_h / n_h) to project agreement onto the full corpus.
+"""
+import json
+
+import numpy as np
+import pandas as pd
+
+from common import RESULTS, VALIDATION
+
+MODELS = {
+    "Qwen 4 35B-A3B": "test_qwen4.jsonl",
+    "Gemma 4 26B-A4B": "test_gemma4.jsonl",
+}
+DEV_MODELS = {
+    "Qwen 4 35B-A3B": "dev_qwen4.jsonl",
+    "Qwen 4 35B-A3B (reasoning mode)": "dev_qwen4_reasoning.jsonl",
+    "Gemma 4 26B-A4B": "dev_gemma4.jsonl",
+}
+CLASSES = list(range(6))
+
+
+def read_model(path) -> pd.Series:
+    """Main phase per sentence; for modules coded twice the last valid record wins."""
+    rows = {}
+    for line in open(path, encoding="utf-8"):
+        record = json.loads(line)
+        for s in record.get("saetze", []):
+            if s.get("status") == "ok":
+                rows[s["einheit_id"]] = s.get("haupt")  # unit_id in the published tables
+    return pd.Series(rows, name="model", dtype=float)
+
+
+def kappa(a, b, weights=None, scheme=None) -> float:
+    """Cohen's kappa; optional sample weights and quadratic disagreement weights."""
+    a, b = np.asarray(a, int), np.asarray(b, int)
+    w = np.ones(len(a)) if weights is None else np.asarray(weights, float)
+    k = max(CLASSES) + 1
+    observed = np.zeros((k, k))
+    np.add.at(observed, (a, b), w)
+    observed /= observed.sum()
+    expected = np.outer(observed.sum(1), observed.sum(0))
+    if scheme == "quadratic":
+        d = np.subtract.outer(np.arange(k), np.arange(k)) ** 2 / (k - 1) ** 2
+        return float(1 - (d * observed).sum() / (d * expected).sum())
+    po, pe = np.trace(observed), np.trace(expected)
+    return float((po - pe) / (1 - pe))
+
+
+def agreement(gold: pd.DataFrame, model: pd.Series) -> dict:
+    x = gold.join(model, on="unit_id").dropna(subset=["model"])
+    h, m, w = x.main_phase.astype(int), x.model.astype(int), x.weight
+    edge_h, edge_m = h.isin([3, 4, 5]).astype(int), m.isin([3, 4, 5]).astype(int)
+    per_phase = {}
+    for p in CLASSES:
+        tp = int(((h == p) & (m == p)).sum())
+        per_phase[p] = {"n_human": int((h == p).sum()), "n_model": int((m == p).sum()),
+                        "precision": round(tp / max(1, (m == p).sum()), 2), "recall": round(tp / max(1, (h == p).sum()), 2)}
+    return {
+        "n": int(len(x)),
+        "agreement": round(float((h == m).mean()), 3),
+        "kappa": round(kappa(h, m), 3),
+        "kappa_weighted": round(kappa(h, m, w), 3),
+        "kappa_quadratic": round(kappa(h, m, scheme="quadratic"), 3),
+        "kappa_edge": round(kappa(edge_h, edge_m), 3),
+        "kappa_edge_weighted": round(kappa(edge_h, edge_m, w), 3),
+        "per_phase": per_phase,
+        "confusion": pd.crosstab(h, m).reindex(index=CLASSES, columns=CLASSES, fill_value=0).values.tolist(),
+    }
+
+
+def load_gold(split: str) -> pd.DataFrame:
+    g = pd.read_csv(VALIDATION / "gold_standard_codes.csv", encoding="utf-8-sig")
+    g = g[(g.split == split) & g.main_phase.notna() & (g.unclear.astype(str).str.lower() != "true")]
+    return g
+
+
+def main():
+    out = {"test": {}, "development": {}, "model_vs_model": {}}
+    gold = load_gold("test")
+    preds = {}
+    for name, file in MODELS.items():
+        preds[name] = read_model(VALIDATION / "model_outputs" / file)
+        out["test"][name] = agreement(gold, preds[name])
+    dev = load_gold("dev")
+    for name, file in DEV_MODELS.items():
+        out["development"][name] = agreement(dev, read_model(VALIDATION / "model_outputs" / file))
+
+    a, b = preds.values()
+    all_test = pd.read_csv(VALIDATION / "gold_standard_codes.csv", encoding="utf-8-sig").query("split == 'test'").unit_id
+    for label, ids in {"all test sentences": all_test, "sentences with a human code": gold.unit_id}.items():
+        pair = pd.concat([a, b], axis=1, keys=["a", "b"]).dropna()
+        pair = pair[pair.index.isin(ids)]
+        pa, pb = pair.a.astype(int), pair.b.astype(int)
+        out["model_vs_model"][label] = {
+            "n": int(len(pair)),
+            "agreement": round(float((pa == pb).mean()), 3), "kappa": round(kappa(pa, pb), 3),
+            "edge_agreement": round(float((pa.isin([3, 4, 5]) == pb.isin([3, 4, 5])).mean()), 3),
+            "kappa_edge": round(kappa(pa.isin([3, 4, 5]).astype(int), pb.isin([3, 4, 5]).astype(int)), 3),
+        }
+
+    RESULTS.mkdir(exist_ok=True)
+    (RESULTS / "validation.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    lines = ["# Validation", "", "Generated by `analysis/validation.py`.", "",
+             "## Held-out test set (frozen prompt, single run per model)", "",
+             "| Model | n | agreement | κ | κ weighted | κ quadratic | κ phases 3–5 vs. rest |", "|---|---|---|---|---|---|---|"]
+    for name, r in out["test"].items():
+        lines.append(f"| {name} | {r['n']} | {r['agreement']} | {r['kappa']} | {r['kappa_weighted']} | {r['kappa_quadratic']} | {r['kappa_edge']} |")
+    lines += ["", "Precision / recall per main phase:", "", "| Phase | " + " | ".join(MODELS) + " |", "|---|" + "---|" * len(MODELS)]
+    for p in CLASSES:
+        lines.append(f"| {p} | " + " | ".join(f"{out['test'][m]['per_phase'][p]['precision']} / {out['test'][m]['per_phase'][p]['recall']}" for m in MODELS) + " |")
+    lines += ["", "## Development set (model selection)", "", "| Model | n | κ | κ weighted | κ phases 3–5 vs. rest |", "|---|---|---|---|---|"]
+    for name, r in out["development"].items():
+        lines.append(f"| {name} | {r['n']} | {r['kappa']} | {r['kappa_weighted']} | {r['kappa_edge']} |")
+    lines += ["", "## Model vs. model (test set)", "", "| Sentences | n | same main phase | κ | same edge decision | κ phases 3–5 vs. rest |", "|---|---|---|---|---|---|"]
+    for name, r in out["model_vs_model"].items():
+        lines.append(f"| {name} | {r['n']} | {r['agreement']} | {r['kappa']} | {r['edge_agreement']} | {r['kappa_edge']} |")
+    (RESULTS / "VALIDATION.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

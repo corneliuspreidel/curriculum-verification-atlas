@@ -1,0 +1,442 @@
+{
+ "corpus": {
+  "handbooks": 231,
+  "modules_with_coded_outcomes": 11491,
+  "outcome_sentences_coded": 59435,
+  "modules_total": 12370,
+  "compulsory_status": {
+   "compulsory": 37.3,
+   "unclear": 32.1,
+   "elective": 30.5
+  },
+  "main_phase_distribution": {
+   "0": 61.6,
+   "1": 2.0,
+   "2": 23.1,
+   "3": 1.4,
+   "4": 9.2,
+   "5": 2.7
+  }
+ },
+ "coverage": {
+  "Clarify task": {
+   "any_module_main": 84.8,
+   "any_module_incl_secondary": 98.3,
+   "compulsory_module": 54.1,
+   "level_2_or_higher": 28.1
+  },
+  "Produce result": {
+   "any_module_main": 100.0,
+   "any_module_incl_secondary": 100.0,
+   "compulsory_module": 85.7,
+   "level_2_or_higher": 93.9
+  },
+  "Cross-check": {
+   "any_module_main": 82.3,
+   "any_module_incl_secondary": 86.6,
+   "compulsory_module": 51.1,
+   "level_2_or_higher": 26.8
+  },
+  "Judge": {
+   "any_module_main": 98.3,
+   "any_module_incl_secondary": 98.3,
+   "compulsory_module": 77.5,
+   "level_2_or_higher": 59.3
+  },
+  "Decide, document": {
+   "any_module_main": 87.9,
+   "any_module_incl_secondary": 87.9,
+   "compulsory_module": 59.7,
+   "level_2_or_higher": 54.1
+  }
+ },
+ "depth": {
+  "all_five_phases": 68.4,
+  "at_least_four_phases": 89.2,
+  "edge_modules_median": 41.9,
+  "edge_modules_iqr": [
+   30.0,
+   58.3
+  ],
+  "cross_check_modules_median": 5.2,
+  "cross_check_modules_iqr": [
+   2.0,
+   10.6
+  ],
+  "cross_check_sentence_share": 1.4,
+  "cross_check_any_ci95": [
+   77.5,
+   87.0
+  ],
+  "cross_check_compulsory_ci95": [
+   45.7,
+   56.9
+  ]
+ },
+ "lexicon": {
+  "Plausibility or rough check": {
+   "any_module": 58.0,
+   "compulsory": 32.5
+  },
+  "Limits of methods": {
+   "any_module": 35.5,
+   "compulsory": 14.3
+  },
+  "Check software output": {
+   "any_module": 16.5,
+   "compulsory": 6.5
+  },
+  "Independent or alternative check": {
+   "any_module": 5.2,
+   "compulsory": 3.0
+  },
+  "Review others' results": {
+   "any_module": 1.7,
+   "compulsory": 0.4
+  },
+  "Separate declaration and evidence": {
+   "any_module": 0.0,
+   "compulsory": 0.0
+  }
+ },
+ "gap": {
+  "distribution_compulsory": {
+   "Bachelor": {
+    "Clarify task": {
+     "0": 42.5,
+     "1": 38.1,
+     "2": 16.8,
+     "3": 2.7
+    },
+    "Produce result": {
+     "0": 14.2,
+     "1": 13.3,
+     "2": 64.6,
+     "3": 8.0
+    },
+    "Cross-check": {
+     "0": 38.9,
+     "1": 42.5,
+     "2": 16.8,
+     "3": 1.8
+    },
+    "Judge": {
+     "0": 23.0,
+     "1": 38.9,
+     "2": 34.5,
+     "3": 3.5
+    },
+    "Decide, document": {
+     "0": 34.5,
+     "1": 26.5,
+     "2": 37.2,
+     "3": 1.8
+    }
+   },
+   "Master": {
+    "Clarify task": {
+     "0": 49.6,
+     "1": 36.8,
+     "2": 12.0,
+     "3": 1.7
+    },
+    "Produce result": {
+     "0": 14.5,
+     "1": 27.4,
+     "2": 50.4,
+     "3": 7.7
+    },
+    "Cross-check": {
+     "0": 59.0,
+     "1": 30.8,
+     "2": 7.7,
+     "3": 2.6
+    },
+    "Judge": {
+     "0": 22.2,
+     "1": 47.0,
+     "2": 29.1,
+     "3": 1.7
+    },
+    "Decide, document": {
+     "0": 46.2,
+     "1": 30.8,
+     "2": 21.4,
+     "3": 1.7
+    }
+   }
+  },
+  "scenarios": {
+   "main": {
+    "Bachelor": {
+     "n_handbooks": 113,
+     "per_phase": {
+      "Clarify task": 19.5,
+      "Produce result": 72.6,
+      "Cross-check": 61.1,
+      "Judge": 77.0,
+      "Decide, document": 65.5
+     },
+     "full_profile": 15.0
+    },
+    "Master": {
+     "n_handbooks": 117,
+     "per_phase": {
+      "Clarify task": 1.7,
+      "Produce result": 7.7,
+      "Cross-check": 2.6,
+      "Judge": 30.8,
+      "Decide, document": 23.1
+     },
+     "full_profile": 0.0
+    }
+   },
+   "master_level_2_throughout": {
+    "Bachelor": {
+     "n_handbooks": 113,
+     "per_phase": {
+      "Clarify task": 19.5,
+      "Produce result": 72.6,
+      "Cross-check": 61.1,
+      "Judge": 77.0,
+      "Decide, document": 65.5
+     },
+     "full_profile": 15.0
+    },
+    "Master": {
+     "n_handbooks": 117,
+     "per_phase": {
+      "Clarify task": 13.7,
+      "Produce result": 58.1,
+      "Cross-check": 10.3,
+      "Judge": 30.8,
+      "Decide, document": 23.1
+     },
+     "full_profile": 1.7
+    }
+   },
+   "level_1_throughout": {
+    "Bachelor": {
+     "n_handbooks": 113,
+     "per_phase": {
+      "Clarify task": 57.5,
+      "Produce result": 85.8,
+      "Cross-check": 61.1,
+      "Judge": 77.0,
+      "Decide, document": 65.5
+     },
+     "full_profile": 42.5
+    },
+    "Master": {
+     "n_handbooks": 117,
+     "per_phase": {
+      "Clarify task": 50.4,
+      "Produce result": 85.5,
+      "Cross-check": 41.0,
+      "Judge": 77.8,
+      "Decide, document": 53.8
+     },
+     "full_profile": 24.8
+    }
+   }
+  },
+  "degree_comparison": {
+   "Bachelor": {
+    "Clarify task": 85.8,
+    "Produce result": 100.0,
+    "Cross-check": 90.3,
+    "Judge": 99.1,
+    "Decide, document": 92.9
+   },
+   "Master": {
+    "Clarify task": 83.8,
+    "Produce result": 100.0,
+    "Cross-check": 74.4,
+    "Judge": 97.4,
+    "Decide, document": 82.9
+   }
+  }
+ },
+ "where": {
+  "subject_areas": {
+   "structural_engineering": {
+    "n": 1032,
+    "cross_check": 13.6,
+    "judge": 28.6,
+    "edge": 44.1
+   },
+   "mechanics_structural_analysis": {
+    "n": 783,
+    "cross_check": 12.8,
+    "judge": 34.6,
+    "edge": 45.2
+   },
+   "computing_informatics": {
+    "n": 504,
+    "cross_check": 9.5,
+    "judge": 22.4,
+    "edge": 36.7
+   },
+   "geotechnics": {
+    "n": 594,
+    "cross_check": 9.4,
+    "judge": 42.4,
+    "edge": 59.1
+   },
+   "mathematics_sciences": {
+    "n": 922,
+    "cross_check": 8.4,
+    "judge": 32.1,
+    "edge": 41.6
+   },
+   "materials_building_physics": {
+    "n": 752,
+    "cross_check": 6.1,
+    "judge": 50.4,
+    "edge": 58.1
+   },
+   "water_environment": {
+    "n": 2530,
+    "cross_check": 4.7,
+    "judge": 44.8,
+    "edge": 52.0
+   },
+   "transport_infrastructure": {
+    "n": 1049,
+    "cross_check": 4.6,
+    "judge": 37.7,
+    "edge": 47.3
+   },
+   "construction_management_law": {
+    "n": 1423,
+    "cross_check": 3.4,
+    "judge": 35.7,
+    "edge": 43.4
+   },
+   "projects_internship_thesis": {
+    "n": 641,
+    "cross_check": 2.2,
+    "judge": 15.6,
+    "edge": 26.5
+   },
+   "architecture_building_design": {
+    "n": 411,
+    "cross_check": 1.9,
+    "judge": 32.4,
+    "edge": 39.2
+   },
+   "key_skills": {
+    "n": 762,
+    "cross_check": 1.3,
+    "judge": 7.2,
+    "edge": 10.1
+   }
+  },
+  "digital_vs_other": {
+   "other": {
+    "n": 8898,
+    "Clarify task": 9.1,
+    "Produce result": 55.9,
+    "Cross-check": 5.1,
+    "Judge": 32.8,
+    "Decide, document": 11.2,
+    "edge": 41.6
+   },
+   "digital": {
+    "n": 2593,
+    "Clarify task": 9.3,
+    "Produce result": 71.2,
+    "Cross-check": 10.0,
+    "Judge": 39.3,
+    "Decide, document": 14.0,
+    "edge": 50.5
+   }
+  },
+  "assessment_forms": {
+   "written_exam;report": {
+    "n": 155,
+    "cross_check": 16.8,
+    "edge": 60.0
+   },
+   "oral_exam;written_exam": {
+    "n": 211,
+    "cross_check": 6.6,
+    "edge": 53.1
+   },
+   "portfolio": {
+    "n": 221,
+    "cross_check": 4.5,
+    "edge": 51.1
+   },
+   "written_exam;oral_exam": {
+    "n": 449,
+    "cross_check": 8.0,
+    "edge": 49.4
+   },
+   "report;written_exam": {
+    "n": 313,
+    "cross_check": 7.3,
+    "edge": 45.7
+   },
+   "written_exam": {
+    "n": 3064,
+    "cross_check": 8.3,
+    "edge": 45.3
+   },
+   "oral_exam": {
+    "n": 651,
+    "cross_check": 4.1,
+    "edge": 45.0
+   },
+   "coursework": {
+    "n": 205,
+    "cross_check": 6.8,
+    "edge": 39.5
+   },
+   "report": {
+    "n": 377,
+    "cross_check": 2.7,
+    "edge": 37.1
+   },
+   "other": {
+    "n": 311,
+    "cross_check": 5.8,
+    "edge": 33.4
+   },
+   "project_or_design": {
+    "n": 276,
+    "cross_check": 6.2,
+    "edge": 33.0
+   }
+  },
+  "ai_sentences": 179,
+  "ai_handbooks": 54,
+  "ai_sentences_phase_3_to_5": 32
+ },
+ "sensitivity": {
+  "all": {
+   "n_handbooks": 231,
+   "Clarify task": 84.8,
+   "Produce result": 100.0,
+   "Cross-check": 82.3,
+   "Judge": 98.3,
+   "Decide, document": 87.9
+  },
+  "green_rated_only": {
+   "n_handbooks": 123,
+   "Clarify task": 86.2,
+   "Produce result": 100.0,
+   "Cross-check": 79.7,
+   "Judge": 99.2,
+   "Decide, document": 89.4
+  },
+  "handbooks_2022_or_later": {
+   "n_handbooks": 180,
+   "Clarify task": 83.9,
+   "Produce result": 100.0,
+   "Cross-check": 84.4,
+   "Judge": 98.9,
+   "Decide, document": 89.4
+  }
+ }
+}

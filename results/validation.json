@@ -1,0 +1,507 @@
+{
+ "test": {
+  "Qwen 4 35B-A3B": {
+   "n": 186,
+   "agreement": 0.688,
+   "kappa": 0.601,
+   "kappa_weighted": 0.536,
+   "kappa_quadratic": 0.656,
+   "kappa_edge": 0.711,
+   "kappa_edge_weighted": 0.611,
+   "per_phase": {
+    "0": {
+     "n_human": 65,
+     "n_model": 72,
+     "precision": 0.76,
+     "recall": 0.85
+    },
+    "1": {
+     "n_human": 28,
+     "n_model": 13,
+     "precision": 0.77,
+     "recall": 0.36
+    },
+    "2": {
+     "n_human": 25,
+     "n_model": 32,
+     "precision": 0.5,
+     "recall": 0.64
+    },
+    "3": {
+     "n_human": 25,
+     "n_model": 28,
+     "precision": 0.75,
+     "recall": 0.84
+    },
+    "4": {
+     "n_human": 34,
+     "n_model": 27,
+     "precision": 0.78,
+     "recall": 0.62
+    },
+    "5": {
+     "n_human": 9,
+     "n_model": 14,
+     "precision": 0.36,
+     "recall": 0.56
+    }
+   },
+   "confusion": [
+    [
+     55,
+     0,
+     6,
+     0,
+     1,
+     3
+    ],
+    [
+     6,
+     10,
+     7,
+     1,
+     3,
+     1
+    ],
+    [
+     4,
+     1,
+     16,
+     3,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     3,
+     21,
+     1,
+     0
+    ],
+    [
+     5,
+     1,
+     0,
+     3,
+     21,
+     4
+    ],
+    [
+     2,
+     1,
+     0,
+     0,
+     1,
+     5
+    ]
+   ]
+  },
+  "Gemma 4 26B-A4B": {
+   "n": 186,
+   "agreement": 0.688,
+   "kappa": 0.603,
+   "kappa_weighted": 0.469,
+   "kappa_quadratic": 0.683,
+   "kappa_edge": 0.699,
+   "kappa_edge_weighted": 0.538,
+   "per_phase": {
+    "0": {
+     "n_human": 65,
+     "n_model": 68,
+     "precision": 0.81,
+     "recall": 0.85
+    },
+    "1": {
+     "n_human": 28,
+     "n_model": 23,
+     "precision": 0.57,
+     "recall": 0.46
+    },
+    "2": {
+     "n_human": 25,
+     "n_model": 27,
+     "precision": 0.48,
+     "recall": 0.52
+    },
+    "3": {
+     "n_human": 25,
+     "n_model": 28,
+     "precision": 0.79,
+     "recall": 0.88
+    },
+    "4": {
+     "n_human": 34,
+     "n_model": 25,
+     "precision": 0.76,
+     "recall": 0.56
+    },
+    "5": {
+     "n_human": 9,
+     "n_model": 15,
+     "precision": 0.4,
+     "recall": 0.67
+    }
+   },
+   "confusion": [
+    [
+     55,
+     3,
+     3,
+     0,
+     1,
+     3
+    ],
+    [
+     3,
+     13,
+     6,
+     1,
+     4,
+     1
+    ],
+    [
+     5,
+     4,
+     13,
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     3,
+     22,
+     0,
+     0
+    ],
+    [
+     4,
+     2,
+     2,
+     2,
+     19,
+     5
+    ],
+    [
+     1,
+     1,
+     0,
+     0,
+     1,
+     6
+    ]
+   ]
+  }
+ },
+ "development": {
+  "Qwen 4 35B-A3B": {
+   "n": 88,
+   "agreement": 0.58,
+   "kappa": 0.471,
+   "kappa_weighted": 0.424,
+   "kappa_quadratic": 0.698,
+   "kappa_edge": 0.66,
+   "kappa_edge_weighted": 0.606,
+   "per_phase": {
+    "0": {
+     "n_human": 32,
+     "n_model": 28,
+     "precision": 0.79,
+     "recall": 0.69
+    },
+    "1": {
+     "n_human": 21,
+     "n_model": 7,
+     "precision": 0.86,
+     "recall": 0.29
+    },
+    "2": {
+     "n_human": 12,
+     "n_model": 21,
+     "precision": 0.33,
+     "recall": 0.58
+    },
+    "3": {
+     "n_human": 10,
+     "n_model": 12,
+     "precision": 0.5,
+     "recall": 0.6
+    },
+    "4": {
+     "n_human": 10,
+     "n_model": 17,
+     "precision": 0.41,
+     "recall": 0.7
+    },
+    "5": {
+     "n_human": 3,
+     "n_model": 3,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   },
+   "confusion": [
+    [
+     22,
+     1,
+     6,
+     1,
+     2,
+     0
+    ],
+    [
+     5,
+     6,
+     6,
+     0,
+     4,
+     0
+    ],
+    [
+     1,
+     0,
+     7,
+     2,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     6,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     7,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ]
+   ]
+  },
+  "Qwen 4 35B-A3B (reasoning mode)": {
+   "n": 88,
+   "agreement": 0.511,
+   "kappa": 0.397,
+   "kappa_weighted": 0.372,
+   "kappa_quadratic": 0.561,
+   "kappa_edge": 0.618,
+   "kappa_edge_weighted": 0.603,
+   "per_phase": {
+    "0": {
+     "n_human": 32,
+     "n_model": 21,
+     "precision": 0.76,
+     "recall": 0.5
+    },
+    "1": {
+     "n_human": 21,
+     "n_model": 11,
+     "precision": 0.55,
+     "recall": 0.29
+    },
+    "2": {
+     "n_human": 12,
+     "n_model": 22,
+     "precision": 0.32,
+     "recall": 0.58
+    },
+    "3": {
+     "n_human": 10,
+     "n_model": 11,
+     "precision": 0.55,
+     "recall": 0.6
+    },
+    "4": {
+     "n_human": 10,
+     "n_model": 17,
+     "precision": 0.41,
+     "recall": 0.7
+    },
+    "5": {
+     "n_human": 3,
+     "n_model": 6,
+     "precision": 0.5,
+     "recall": 1.0
+    }
+   },
+   "confusion": [
+    [
+     16,
+     5,
+     5,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     6,
+     8,
+     0,
+     3,
+     0
+    ],
+    [
+     1,
+     0,
+     7,
+     1,
+     3,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     6,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     3,
+     7,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ]
+   ]
+  },
+  "Gemma 4 26B-A4B": {
+   "n": 88,
+   "agreement": 0.568,
+   "kappa": 0.463,
+   "kappa_weighted": 0.367,
+   "kappa_quadratic": 0.631,
+   "kappa_edge": 0.639,
+   "kappa_edge_weighted": 0.603,
+   "per_phase": {
+    "0": {
+     "n_human": 32,
+     "n_model": 23,
+     "precision": 0.83,
+     "recall": 0.59
+    },
+    "1": {
+     "n_human": 21,
+     "n_model": 11,
+     "precision": 0.73,
+     "recall": 0.38
+    },
+    "2": {
+     "n_human": 12,
+     "n_model": 21,
+     "precision": 0.29,
+     "recall": 0.5
+    },
+    "3": {
+     "n_human": 10,
+     "n_model": 11,
+     "precision": 0.55,
+     "recall": 0.6
+    },
+    "4": {
+     "n_human": 10,
+     "n_model": 18,
+     "precision": 0.44,
+     "recall": 0.8
+    },
+    "5": {
+     "n_human": 3,
+     "n_model": 4,
+     "precision": 0.75,
+     "recall": 1.0
+    }
+   },
+   "confusion": [
+    [
+     19,
+     3,
+     5,
+     1,
+     3,
+     1
+    ],
+    [
+     2,
+     8,
+     8,
+     0,
+     3,
+     0
+    ],
+    [
+     2,
+     0,
+     6,
+     2,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     6,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     2,
+     8,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     3
+    ]
+   ]
+  }
+ },
+ "model_vs_model": {
+  "all test sentences": {
+   "n": 202,
+   "agreement": 0.822,
+   "kappa": 0.768,
+   "edge_agreement": 0.921,
+   "kappa_edge": 0.827
+  },
+  "sentences with a human code": {
+   "n": 186,
+   "agreement": 0.833,
+   "kappa": 0.785,
+   "edge_agreement": 0.93,
+   "kappa_edge": 0.85
+  }
+ }
+}

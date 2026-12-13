@@ -1,0 +1,8 @@
+# pipeline/ – data collection, extraction and coding (requires a local LLM server)
+requests
+pandas
+openpyxl
+pymupdf
+rapidfuzz
+beautifulsoup4
+lxml

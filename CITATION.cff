@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite it as below and cite the accompanying paper."
+title: "Curriculum Verification Atlas: verification competences in the learning outcomes of German civil engineering programmes"
+type: dataset
+authors:
+  - name: "Anonymous (withheld for peer review)"
+license: CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-12-13"
+keywords:
+  - civil engineering education
+  - learning outcomes
+  - curriculum analysis
+  - verification
+  - generative AI
+  - large language models
+preferred-citation:
+  type: conference-paper
+  title: "How AI-ready is civil engineering education? Verification competences in German curricula"
+  authors:
+    - name: "Anonymous (withheld for peer review)"
+  conference:
+    name: "2027 European Conference on Computing in Construction (EC3) and 44th CIB W78 Conference on IT in Construction"
+    city: Thessaloniki
+    country: GR
+  year: 2027
+  status: submitted

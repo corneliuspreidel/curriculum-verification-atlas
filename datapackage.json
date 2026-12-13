@@ -1,0 +1,504 @@
+{
+ "profile": "tabular-data-package",
+ "name": "curriculum-verification-atlas",
+ "title": "Curriculum Verification Atlas",
+ "version": "1.0.0",
+ "description": "Coded learning outcomes of accredited civil engineering programmes in Germany (reference date 1 October 2026), coded by process phase of verification competence, with human gold standard and model outputs.",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Creative Commons Attribution 4.0"
+  }
+ ],
+ "contributors": [
+  {
+   "title": "Anonymous (withheld for peer review)",
+   "role": "author"
+  }
+ ],
+ "keywords": [
+  "civil engineering education",
+  "learning outcomes",
+  "curriculum analysis",
+  "verification",
+  "generative AI",
+  "Germany"
+ ],
+ "created": "2026-12-13",
+ "resources": [
+  {
+   "name": "programmes",
+   "title": "Programmes in scope",
+   "path": "data/programmes.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "programme_id",
+      "type": "string",
+      "description": "Identifier in the national accreditation database"
+     },
+     {
+      "name": "institution",
+      "type": "string",
+      "description": "Institution"
+     },
+     {
+      "name": "programme",
+      "type": "string",
+      "description": "Programme name"
+     },
+     {
+      "name": "degree",
+      "type": "string",
+      "description": "Degree as registered"
+     },
+     {
+      "name": "degree_level",
+      "type": "string",
+      "description": "Bachelor, Master, Diploma or other"
+     },
+     {
+      "name": "scope",
+      "type": "string",
+      "description": "core (civil engineering) or related"
+     },
+     {
+      "name": "institution_type",
+      "type": "string",
+      "description": "university or university of applied sciences"
+     },
+     {
+      "name": "federal_state",
+      "type": "string",
+      "description": "Federal state of the main campus"
+     },
+     {
+      "name": "verification_rating",
+      "type": "string",
+      "description": "green, yellow or red (see METHOD.md)"
+     },
+     {
+      "name": "handbook_year",
+      "type": "number",
+      "description": "Year of the handbook version"
+     },
+     {
+      "name": "handbook_id",
+      "type": "string",
+      "description": "Handbook used for the programme"
+     },
+     {
+      "name": "extraction_status",
+      "type": "string",
+      "description": "Status of module extraction"
+     },
+     {
+      "name": "handbook_url",
+      "type": "string",
+      "description": "Public source of the handbook"
+     }
+    ],
+    "primaryKey": "programme_id"
+   }
+  },
+  {
+   "name": "institutions",
+   "title": "Institutions in scope",
+   "path": "data/institutions.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "institution",
+      "type": "string",
+      "description": "Institution"
+     },
+     {
+      "name": "location",
+      "type": "string",
+      "description": "Main campus city"
+     },
+     {
+      "name": "lat",
+      "type": "number",
+      "description": "Latitude of the city (WGS 84)"
+     },
+     {
+      "name": "lon",
+      "type": "number",
+      "description": "Longitude of the city (WGS 84)"
+     },
+     {
+      "name": "federal_state",
+      "type": "string",
+      "description": "Federal state of the main campus"
+     },
+     {
+      "name": "programmes_in_scope",
+      "type": "integer",
+      "description": "Programmes in scope"
+     },
+     {
+      "name": "programmes_analysed",
+      "type": "integer",
+      "description": "Programmes with coded learning outcomes"
+     }
+    ],
+    "primaryKey": "institution"
+   }
+  },
+  {
+   "name": "handbooks",
+   "title": "Retrieved documents",
+   "path": "data/handbooks.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "handbook_id",
+      "type": "string",
+      "description": "Handbook used for the programme"
+     },
+     {
+      "name": "sha256",
+      "type": "string",
+      "description": "SHA-256 of the retrieved file"
+     },
+     {
+      "name": "source_url",
+      "type": "string",
+      "description": "Source URL"
+     },
+     {
+      "name": "retrieved",
+      "type": "string",
+      "description": "Retrieval timestamp"
+     },
+     {
+      "name": "pages",
+      "type": "number",
+      "description": "Number of pages"
+     },
+     {
+      "name": "extracted",
+      "type": "boolean",
+      "description": "Used for module extraction"
+     }
+    ],
+    "primaryKey": "handbook_id"
+   }
+  },
+  {
+   "name": "modules",
+   "title": "Extracted modules",
+   "path": "data/modules.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "module_id",
+      "type": "string",
+      "description": "Module identifier"
+     },
+     {
+      "name": "handbook_id",
+      "type": "string",
+      "description": "Handbook used for the programme"
+     },
+     {
+      "name": "programme_id",
+      "type": "string",
+      "description": "Identifier in the national accreditation database"
+     },
+     {
+      "name": "module_name",
+      "type": "string",
+      "description": "Module name as stated in the handbook; empty if longer than 120 characters"
+     },
+     {
+      "name": "name_withheld",
+      "type": "boolean",
+      "description": "Name longer than 120 characters withheld because it contains descriptive text"
+     },
+     {
+      "name": "ects",
+      "type": "string",
+      "description": "Credits"
+     },
+     {
+      "name": "compulsory",
+      "type": "string",
+      "description": "compulsory, elective or unclear"
+     },
+     {
+      "name": "semester",
+      "type": "string",
+      "description": "Semester"
+     },
+     {
+      "name": "has_outcomes",
+      "type": "boolean",
+      "description": "Module states learning outcomes"
+     },
+     {
+      "name": "secondary_entry",
+      "type": "boolean",
+      "description": "Entry without learning outcomes and unclear status; excluded from analyses"
+     },
+     {
+      "name": "subject_area",
+      "type": "string",
+      "description": "Subject area"
+     },
+     {
+      "name": "teaching_forms",
+      "type": "string",
+      "description": "Normalised teaching forms (;-list)"
+     },
+     {
+      "name": "assessment_forms",
+      "type": "string",
+      "description": "Normalised assessment forms (;-list)"
+     },
+     {
+      "name": "digital_reference",
+      "type": "string",
+      "description": "Kind of digital reference"
+     },
+     {
+      "name": "ai_reference",
+      "type": "string",
+      "description": "Kind of AI reference or explicit AI reference"
+     },
+     {
+      "name": "kw_ai",
+      "type": "boolean",
+      "description": "Keyword flag: AI"
+     },
+     {
+      "name": "kw_bim",
+      "type": "boolean",
+      "description": "Keyword flag: BIM"
+     },
+     {
+      "name": "kw_digital",
+      "type": "boolean",
+      "description": "Keyword flag: digital module"
+     },
+     {
+      "name": "kw_plausibility",
+      "type": "boolean",
+      "description": "Keyword flag: plausibility check"
+     }
+    ],
+    "primaryKey": "module_id",
+    "foreignKeys": [
+     {
+      "fields": "handbook_id",
+      "reference": {
+       "resource": "handbooks",
+       "fields": "handbook_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "outcome-codes",
+   "title": "Codes of learning-outcome sentences",
+   "path": "data/outcome_codes.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "unit_id",
+      "type": "string",
+      "description": "Learning-outcome sentence identifier"
+     },
+     {
+      "name": "module_id",
+      "type": "string",
+      "description": "Module identifier"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "ok or missing"
+     },
+     {
+      "name": "main_phase",
+      "type": "number",
+      "description": "Highest required phase (0 none, 1-5)"
+     },
+     {
+      "name": "other_phases",
+      "type": "string",
+      "description": "Further required phases (;-list)"
+     },
+     {
+      "name": "activities",
+      "type": "string",
+      "description": "All required phases (;-list)"
+     },
+     {
+      "name": "level",
+      "type": "number",
+      "description": "Level of the main phase (0 no signal, 1-3)"
+     },
+     {
+      "name": "unclear",
+      "type": "boolean",
+      "description": "Fragment without identifiable activity"
+     },
+     {
+      "name": "ai_reference",
+      "type": "boolean",
+      "description": "Kind of AI reference or explicit AI reference"
+     },
+     {
+      "name": "lex_plausibility",
+      "type": "boolean",
+      "description": "Dictionary: plausibility or rough check"
+     },
+     {
+      "name": "lex_independent_check",
+      "type": "boolean",
+      "description": "Dictionary: independent or alternative check"
+     },
+     {
+      "name": "lex_software_output",
+      "type": "boolean",
+      "description": "Dictionary: check software output"
+     },
+     {
+      "name": "lex_others_results",
+      "type": "boolean",
+      "description": "Dictionary: review results produced by others"
+     },
+     {
+      "name": "lex_method_limits",
+      "type": "boolean",
+      "description": "Dictionary: limits of methods"
+     },
+     {
+      "name": "lex_declared_vs_evidence",
+      "type": "boolean",
+      "description": "Dictionary: separate declaration and evidence"
+     }
+    ],
+    "primaryKey": "unit_id",
+    "foreignKeys": [
+     {
+      "fields": "module_id",
+      "reference": {
+       "resource": "modules",
+       "fields": "module_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "target-profiles",
+   "title": "Target levels per phase",
+   "path": "data/target_profiles.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "degree_level",
+      "type": "string",
+      "description": "Bachelor, Master, Diploma or other"
+     },
+     {
+      "name": "phase",
+      "type": "integer",
+      "description": "Phase number"
+     },
+     {
+      "name": "phase_name",
+      "type": "string",
+      "description": "Phase name"
+     },
+     {
+      "name": "target_level",
+      "type": "integer",
+      "description": "Target level"
+     }
+    ]
+   }
+  },
+  {
+   "name": "gold-standard",
+   "title": "Human gold-standard codes",
+   "path": "validation/gold_standard_codes.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "unit_id",
+      "type": "string",
+      "description": "Learning-outcome sentence identifier"
+     },
+     {
+      "name": "split",
+      "type": "string",
+      "description": "dev or test"
+     },
+     {
+      "name": "stratum",
+      "type": "string",
+      "description": "Sampling stratum"
+     },
+     {
+      "name": "weight",
+      "type": "number",
+      "description": "Stratum weight N_h/n_h"
+     },
+     {
+      "name": "main_phase",
+      "type": "number",
+      "description": "Highest required phase (0 none, 1-5)"
+     },
+     {
+      "name": "other_phases",
+      "type": "string",
+      "description": "Further required phases (;-list)"
+     },
+     {
+      "name": "level",
+      "type": "number",
+      "description": "Level of the main phase (0 no signal, 1-3)"
+     },
+     {
+      "name": "unclear",
+      "type": "boolean",
+      "description": "Fragment without identifiable activity"
+     },
+     {
+      "name": "ai_reference",
+      "type": "boolean",
+      "description": "Kind of AI reference or explicit AI reference"
+     }
+    ],
+    "primaryKey": "unit_id"
+   }
+  }
+ ]
+}

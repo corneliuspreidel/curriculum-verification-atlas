@@ -1,0 +1,21 @@
+{
+ "title": "Curriculum Verification Atlas: verification competences in the learning outcomes of German civil engineering programmes",
+ "upload_type": "dataset",
+ "description": "Coded learning outcomes of accredited civil engineering programmes in Germany (reference date 1 October 2026), the codebook and frozen coding prompt, a human gold standard with model outputs, analysis scripts and an interactive atlas. Data under CC BY 4.0, code under MIT.",
+ "creators": [
+  {
+   "name": "Anonymous (withheld for peer review)"
+  }
+ ],
+ "license": "CC-BY-4.0",
+ "keywords": [
+  "civil engineering education",
+  "learning outcomes",
+  "curriculum analysis",
+  "verification",
+  "generative AI",
+  "Germany"
+ ],
+ "language": "eng",
+ "version": "1.0.0"
+}

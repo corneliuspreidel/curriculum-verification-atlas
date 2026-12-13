@@ -1,0 +1,8 @@
+{
+ "lex_plausibility": "plausib|überschlä|überschlag|ueberschlag|abschätz|größenordnung|sanity check|rough(ly)? estimat|order of magnitude",
+ "lex_independent_check": "unabhängig\\w*\\s+(\\w+\\s+){0,3}(prüf|kontroll|nachrechn|überprüf|verifiz)|vergleichsrechnung|alternativ\\w*\\s+(\\w+\\s+){0,2}(verfahren|methode|lösungsweg|rechen)\\w*\\s+(\\w+\\s+){0,4}(vergleich|prüf|kontroll)|gegenrechn|kontrollrechnung|independent(ly)? (check|verif)",
+ "lex_software_output": "(software|programm|fe[- ]?m|finite[- ]element|numerisch|simulation|computer|edv|tool|werkzeug)\\w*\\s+(\\w+\\s+){0,6}(ergebnis|output|resultat)\\w*\\s+(\\w+\\s+){0,6}(prüf|plausib|kontroll|interpret|bewert|beurteil|valid|verifiz|hinterfrag|check|assess|evaluat)|(prüf|plausib|kontroll|interpret|bewert|beurteil|validier|verifizier|hinterfrag)\\w*\\s+(\\w+\\s+){0,4}(software|programm|fe[- ]?m|numerisch|simulation|computer)\\w*[- ]?(ergebnis|berechnung|output)",
+ "lex_others_results": "(fremde|vorgelegte|vorgegebene|bestehende|vorhandene|dritte[rn]?|others\\'?)\\s+(\\w+\\s+){0,2}(ergebnis|berechnung|planung|lösung|nachweis|entw[uü]rf|unterlage|result|design)",
+ "lex_method_limits": "(anwendungs|gültigkeits|einsatz)grenze|grenzen\\s+(\\w+\\s+){0,3}(verfahren|methode|modell|ansätze|software|berechnung)|gültigkeitsbereich|limitation|limits of",
+ "lex_declared_vs_evidence": "(deklar|declared).*(nachweis|verif)|nachweis\\w* .*(deklar)"
+}

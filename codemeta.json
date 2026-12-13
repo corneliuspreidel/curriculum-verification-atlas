@@ -1,0 +1,27 @@
+{
+ "@context": "https://w3id.org/codemeta/3.0",
+ "@type": "SoftwareSourceCode",
+ "name": "Curriculum Verification Atlas",
+ "description": "Pipeline, analysis scripts and interactive atlas for coding learning outcomes of civil engineering programmes by process phase of verification competence.",
+ "author": [
+  {
+   "@type": "Organization",
+   "name": "Anonymous (withheld for peer review)"
+  }
+ ],
+ "license": "https://spdx.org/licenses/MIT",
+ "programmingLanguage": [
+  "Python",
+  "JavaScript"
+ ],
+ "version": "1.0.0",
+ "dateCreated": "2026-12-13",
+ "keywords": [
+  "civil engineering education",
+  "learning outcomes",
+  "curriculum analysis",
+  "verification",
+  "generative AI",
+  "Germany"
+ ]
+}
